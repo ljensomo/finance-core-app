@@ -45,6 +45,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.financecore.app.data.local.entity.BudgetEntity
+import com.financecore.app.data.local.entity.CategoryEntity
 import com.financecore.app.data.local.entity.TransactionEntity
 import com.financecore.app.ui.FinanceUiState
 import com.financecore.app.ui.components.CurrencyText
@@ -54,6 +55,7 @@ import com.financecore.app.ui.components.LoadingStateView
 import com.financecore.app.ui.components.SectionHeader
 import com.financecore.app.ui.components.StatusPill
 import com.financecore.app.ui.theme.financeColors
+import com.financecore.app.ui.util.CategoryVisuals
 import com.financecore.app.ui.util.CurrencyFormatter
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -63,7 +65,8 @@ fun DashboardScreen(
     state: FinanceUiState,
     onOpenLedger: () -> Unit = {},
     onOpenBudgets: () -> Unit = {},
-    onOpenSync: () -> Unit = {},
+    onOpenSettings: () -> Unit = {},
+    onTransactionClick: (TransactionEntity) -> Unit = {},
     onSyncNow: () -> Unit = {},
 ) {
     if (state.isLoading) {
@@ -81,7 +84,7 @@ fun DashboardScreen(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 96.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item {
@@ -91,7 +94,7 @@ fun DashboardScreen(
                 totalExpense = totalExpense,
                 isPaired = isPaired,
                 pendingCount = state.pendingSyncCount,
-                onSyncBadgeClick = onOpenSync,
+                onSyncBadgeClick = onOpenSettings,
             )
         }
 
@@ -101,7 +104,7 @@ fun DashboardScreen(
                     pendingCount = state.pendingSyncCount,
                     isPaired = isPaired,
                     isSyncing = state.isSyncing,
-                    onAction = if (isPaired) onSyncNow else onOpenSync,
+                    onAction = if (isPaired) onSyncNow else onOpenSettings,
                 )
             }
         }
@@ -163,11 +166,11 @@ fun DashboardScreen(
             }
         } else {
             items(recentTransactions, key = { it.uuid }) { tx ->
-                val catName = tx.categoryUuid?.let { categoryMap[it]?.name } ?: "Uncategorized"
+                val category = tx.categoryUuid?.let { categoryMap[it] }
                 RecentTransactionCard(
                     tx = tx,
-                    categoryName = catName,
-                    onClick = onOpenLedger,
+                    category = category,
+                    onClick = { onTransactionClick(tx) },
                 )
             }
         }
@@ -489,20 +492,17 @@ private fun ActiveBudgetCard(
 @Composable
 private fun RecentTransactionCard(
     tx: TransactionEntity,
-    categoryName: String,
+    category: CategoryEntity?,
     onClick: () -> Unit,
 ) {
     val isIncome = tx.type == 1
+    val categoryName = category?.name ?: "Uncategorized"
     val amountColor: Color = if (isIncome) {
         MaterialTheme.financeColors.income
     } else {
         MaterialTheme.financeColors.expense
     }
-    val badgeBg: Color = if (isIncome) {
-        MaterialTheme.financeColors.incomeContainer
-    } else {
-        MaterialTheme.financeColors.expenseContainer
-    }
+    val badgeStyle = CategoryVisuals.resolveBadgeStyle(category = category, fallbackType = tx.type)
 
     OutlinedCard(
         modifier = Modifier
@@ -520,9 +520,9 @@ private fun RecentTransactionCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             LeadingIconBadge(
-                icon = if (isIncome) Icons.Rounded.ArrowDownward else Icons.Rounded.ArrowUpward,
-                containerColor = badgeBg,
-                contentColor = amountColor,
+                icon = badgeStyle.icon,
+                containerColor = badgeStyle.containerColor,
+                contentColor = badgeStyle.contentColor,
             )
             Column(modifier = Modifier.weight(1f)) {
                 Text(

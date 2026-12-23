@@ -1,6 +1,7 @@
 package com.financecore.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,13 +13,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.ReceiptLong
 import androidx.compose.material3.AlertDialog
@@ -50,6 +53,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.financecore.app.data.local.entity.BudgetEntity
 import com.financecore.app.data.local.entity.CategoryEntity
 import com.financecore.app.data.local.entity.TransactionEntity
 import com.financecore.app.ui.FinanceUiState
@@ -60,13 +64,23 @@ import com.financecore.app.ui.components.LeadingIconBadge
 import com.financecore.app.ui.components.LoadingStateView
 import com.financecore.app.ui.components.SegmentedToggle
 import com.financecore.app.ui.theme.financeColors
+import com.financecore.app.ui.util.CategoryVisuals
 import com.financecore.app.ui.util.CurrencyFormatter
 import java.time.LocalDate
+
+data class LedgerDrillFilter(
+    val categoryUuid: String?,
+    val isUncategorized: Boolean,
+    val startDate: String,
+    val endDate: String,
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TransactionsScreen(
     state: FinanceUiState,
+    drillFilter: LedgerDrillFilter? = null,
+    onClearDrillFilter: () -> Unit = {},
     onSaveTransaction: (
         uuid: String?,
         type: Int,
@@ -84,14 +98,29 @@ fun TransactionsScreen(
         return
     }
 
-    var filterType by remember { mutableStateOf<Int?>(null) }
+    var filterType by remember(drillFilter) { mutableStateOf(if (drillFilter != null) 2 else null) }
     var showAddDialog by remember { mutableStateOf(false) }
+    var editingTransaction by remember { mutableStateOf<TransactionEntity?>(null) }
     var pendingDelete by remember { mutableStateOf<TransactionEntity?>(null) }
 
     val categoryMap = state.categories.associateBy { it.uuid }
-    val incomeCount = state.transactions.count { it.type == 1 }
-    val expenseCount = state.transactions.count { it.type == 2 }
-    val filtered = state.transactions.filter { filterType == null || it.type == filterType }
+    val baseTransactions = if (drillFilter == null) {
+        state.transactions
+    } else {
+        state.transactions.filter { tx ->
+            val inDateRange = tx.date >= drillFilter.startDate && tx.date <= drillFilter.endDate
+            val matchesCategory = if (drillFilter.isUncategorized) {
+                tx.categoryUuid == null
+            } else {
+                tx.categoryUuid == drillFilter.categoryUuid
+            }
+            inDateRange && matchesCategory
+        }
+    }
+
+    val incomeCount = baseTransactions.count { it.type == 1 }
+    val expenseCount = baseTransactions.count { it.type == 2 }
+    val filtered = baseTransactions.filter { filterType == null || it.type == filterType }
 
     val filteredIncome = filtered.filter { it.type == 1 }.sumOf { it.amount }
     val filteredExpense = filtered.filter { it.type == 2 }.sumOf { it.amount }
@@ -112,7 +141,7 @@ fun TransactionsScreen(
                     FilterChip(
                         selected = filterType == null,
                         onClick = { filterType = null },
-                        label = { Text("All (${state.transactions.size})") },
+                        label = { Text("All (${baseTransactions.size})") },
                     )
                     FilterChip(
                         selected = filterType == 1,
@@ -123,6 +152,26 @@ fun TransactionsScreen(
                         selected = filterType == 2,
                         onClick = { filterType = 2 },
                         label = { Text("Expense ($expenseCount)") },
+                    )
+                }
+
+                drillFilter?.let { activeDrill ->
+                    val drillCatName = if (activeDrill.isUncategorized) {
+                        "Uncategorized"
+                    } else {
+                        activeDrill.categoryUuid?.let { categoryMap[it]?.name } ?: "Category"
+                    }
+                    FilterChip(
+                        selected = true,
+                        onClick = onClearDrillFilter,
+                        label = { Text("$drillCatName • ${activeDrill.startDate} to ${activeDrill.endDate}") },
+                        trailingIcon = {
+                            Icon(
+                                imageVector = Icons.Rounded.Close,
+                                contentDescription = "Clear filter",
+                                modifier = Modifier.size(16.dp),
+                            )
+                        },
                     )
                 }
 
@@ -156,14 +205,15 @@ fun TransactionsScreen(
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 92.dp),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     items(filtered, key = { it.uuid }) { tx ->
-                        val catName = tx.categoryUuid?.let { categoryMap[it]?.name } ?: "Uncategorized"
+                        val category = tx.categoryUuid?.let { categoryMap[it] }
                         TransactionRowCard(
                             tx = tx,
-                            categoryName = catName,
+                            category = category,
+                            onClick = { editingTransaction = tx },
                             onDeleteClick = { pendingDelete = tx },
                         )
                     }
@@ -184,13 +234,34 @@ fun TransactionsScreen(
     }
 
     if (showAddDialog) {
-        AddTransactionDialog(
+        TransactionEditorDialog(
+            initial = null,
             categories = state.categories,
+            budgets = state.budgets,
             initialType = filterType ?: 2,
             onDismiss = { showAddDialog = false },
-            onSave = { type, amount, date, desc, catUuid ->
-                onSaveTransaction(null, type, amount, date, desc, catUuid, null, null)
+            onSave = { type, amount, date, desc, catUuid, budgetUuid, budgetItemUuid ->
+                onSaveTransaction(null, type, amount, date, desc, catUuid, budgetUuid, budgetItemUuid)
                 showAddDialog = false
+            },
+            onDeleteRequested = null,
+        )
+    }
+
+    editingTransaction?.let { target ->
+        TransactionEditorDialog(
+            initial = target,
+            categories = state.categories,
+            budgets = state.budgets,
+            initialType = target.type,
+            onDismiss = { editingTransaction = null },
+            onSave = { type, amount, date, desc, catUuid, budgetUuid, budgetItemUuid ->
+                onSaveTransaction(target.uuid, type, amount, date, desc, catUuid, budgetUuid, budgetItemUuid)
+                editingTransaction = null
+            },
+            onDeleteRequested = {
+                editingTransaction = null
+                pendingDelete = target
             },
         )
     }
@@ -337,15 +408,19 @@ private fun SummaryColumn(
 @Composable
 private fun TransactionRowCard(
     tx: TransactionEntity,
-    categoryName: String,
+    category: CategoryEntity?,
+    onClick: () -> Unit,
     onDeleteClick: () -> Unit,
 ) {
     val isIncome = tx.type == 1
+    val categoryName = category?.name ?: "Uncategorized"
     val accentColor = if (isIncome) MaterialTheme.financeColors.income else MaterialTheme.financeColors.expense
-    val badgeBg = if (isIncome) MaterialTheme.financeColors.incomeContainer else MaterialTheme.financeColors.expenseContainer
+    val badgeStyle = CategoryVisuals.resolveBadgeStyle(category = category, fallbackType = tx.type)
 
     OutlinedCard(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
@@ -358,9 +433,9 @@ private fun TransactionRowCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             LeadingIconBadge(
-                icon = if (isIncome) Icons.Rounded.ArrowDownward else Icons.Rounded.ArrowUpward,
-                containerColor = badgeBg,
-                contentColor = accentColor,
+                icon = badgeStyle.icon,
+                containerColor = badgeStyle.containerColor,
+                contentColor = badgeStyle.contentColor,
             )
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -403,31 +478,82 @@ private fun TransactionRowCard(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AddTransactionDialog(
+fun TransactionEditorDialog(
+    initial: TransactionEntity?,
     categories: List<CategoryEntity>,
-    initialType: Int,
+    budgets: List<BudgetEntity> = emptyList(),
+    initialType: Int = 2,
     onDismiss: () -> Unit,
-    onSave: (type: Int, amount: Double, date: String, desc: String?, catUuid: String?) -> Unit,
+    onSave: (
+        type: Int,
+        amount: Double,
+        date: String,
+        desc: String?,
+        catUuid: String?,
+        budgetUuid: String?,
+        budgetItemUuid: String?,
+    ) -> Unit,
+    onDeleteRequested: (() -> Unit)? = null,
 ) {
-    var type by remember { mutableStateOf(if (initialType == 1) 1 else 2) }
-    var amountText by remember { mutableStateOf("") }
-    var dateText by remember { mutableStateOf(LocalDate.now().toString()) }
-    var descText by remember { mutableStateOf("") }
+    var type by remember(initial) { mutableStateOf(initial?.type ?: if (initialType == 1) 1 else 2) }
+    var descText by remember(initial) { mutableStateOf(initial?.description ?: "") }
+    var amountText by remember(initial) {
+        mutableStateOf(initial?.let { CurrencyFormatter.formatEditable(it.amount) } ?: "")
+    }
+    var dateText by remember(initial) { mutableStateOf(initial?.date ?: LocalDate.now().toString()) }
+    var showDescError by remember { mutableStateOf(false) }
     var showAmountError by remember { mutableStateOf(false) }
+    var showDateError by remember { mutableStateOf(false) }
 
     val matchingCategories = categories.filter { it.type == type }
-    var selectedCategory by remember(type, categories) { mutableStateOf(matchingCategories.firstOrNull()) }
-    var dropdownExpanded by remember { mutableStateOf(false) }
+    var selectedCategory by remember(initial, type, categories) {
+        val current = initial?.categoryUuid?.let { uuid -> matchingCategories.firstOrNull { it.uuid == uuid } }
+        mutableStateOf(current ?: matchingCategories.firstOrNull())
+    }
+    var categoryExpanded by remember { mutableStateOf(false) }
+
+    val activeBudgets = budgets.filter { it.status == 1 || it.uuid == initial?.budgetUuid }
+    var selectedBudget by remember(initial, budgets) {
+        mutableStateOf(initial?.budgetUuid?.let { bUuid -> activeBudgets.firstOrNull { it.uuid == bUuid } })
+    }
+    var budgetExpanded by remember { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("New Transaction", fontWeight = FontWeight.Bold) },
+        title = {
+            Text(
+                text = if (initial == null) "New Transaction" else "Edit Transaction",
+                fontWeight = FontWeight.Bold,
+            )
+        },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 SegmentedToggle(
                     options = listOf("Expense", "Income"),
                     selectedIndex = if (type == 2) 0 else 1,
-                    onSelect = { idx -> type = if (idx == 0) 2 else 1 },
+                    onSelect = { idx ->
+                        type = if (idx == 0) 2 else 1
+                        if (type == 1) {
+                            selectedBudget = null
+                        }
+                    },
+                )
+
+                OutlinedTextField(
+                    value = descText,
+                    onValueChange = {
+                        descText = it
+                        showDescError = false
+                    },
+                    label = { Text("Title / Description") },
+                    placeholder = { Text("e.g. Groceries, Salary") },
+                    singleLine = true,
+                    isError = showDescError,
+                    supportingText = if (showDescError) ({ Text("Please enter a title or description") }) else null,
+                    modifier = Modifier.fillMaxWidth(),
                 )
 
                 AmountOutlinedTextField(
@@ -443,17 +569,22 @@ private fun AddTransactionDialog(
 
                 OutlinedTextField(
                     value = dateText,
-                    onValueChange = { dateText = it },
+                    onValueChange = {
+                        dateText = it
+                        showDateError = false
+                    },
                     label = { Text("Date (YYYY-MM-DD)") },
                     singleLine = true,
+                    isError = showDateError,
+                    supportingText = if (showDateError) ({ Text("Enter a valid YYYY-MM-DD date") }) else null,
                     modifier = Modifier.fillMaxWidth(),
                 )
 
                 ExposedDropdownMenuBox(
-                    expanded = dropdownExpanded,
+                    expanded = categoryExpanded,
                     onExpandedChange = {
                         if (matchingCategories.isNotEmpty()) {
-                            dropdownExpanded = !dropdownExpanded
+                            categoryExpanded = !categoryExpanded
                         }
                     },
                 ) {
@@ -464,7 +595,7 @@ private fun AddTransactionDialog(
                         label = { Text("Category") },
                         trailingIcon = {
                             if (matchingCategories.isNotEmpty()) {
-                                ExposedDropdownMenuDefaults.TrailingIcon(expanded = dropdownExpanded)
+                                ExposedDropdownMenuDefaults.TrailingIcon(expanded = categoryExpanded)
                             }
                         },
                         modifier = Modifier
@@ -472,42 +603,118 @@ private fun AddTransactionDialog(
                             .menuAnchor(),
                     )
                     ExposedDropdownMenu(
-                        expanded = dropdownExpanded,
-                        onDismissRequest = { dropdownExpanded = false },
+                        expanded = categoryExpanded,
+                        onDismissRequest = { categoryExpanded = false },
                     ) {
                         matchingCategories.forEach { cat ->
+                            val badge = CategoryVisuals.resolveBadgeStyle(category = cat, fallbackType = type)
                             DropdownMenuItem(
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = badge.icon,
+                                        contentDescription = null,
+                                        tint = badge.contentColor,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                },
                                 text = { Text(cat.name) },
                                 onClick = {
                                     selectedCategory = cat
-                                    dropdownExpanded = false
+                                    categoryExpanded = false
                                 },
                             )
                         }
                     }
                 }
 
-                OutlinedTextField(
-                    value = descText,
-                    onValueChange = { descText = it },
-                    label = { Text("Description (optional)") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                if (type == 2 && activeBudgets.isNotEmpty()) {
+                    ExposedDropdownMenuBox(
+                        expanded = budgetExpanded,
+                        onExpandedChange = { budgetExpanded = !budgetExpanded },
+                    ) {
+                        OutlinedTextField(
+                            value = selectedBudget?.budgetName ?: "Unallocated (No budget)",
+                            onValueChange = {},
+                            readOnly = true,
+                            label = { Text("Budget (optional)") },
+                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = budgetExpanded) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .menuAnchor(),
+                        )
+                        ExposedDropdownMenu(
+                            expanded = budgetExpanded,
+                            onDismissRequest = { budgetExpanded = false },
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text("Unallocated (No budget)") },
+                                onClick = {
+                                    selectedBudget = null
+                                    budgetExpanded = false
+                                },
+                            )
+                            activeBudgets.forEach { budget ->
+                                DropdownMenuItem(
+                                    text = { Text(budget.budgetName) },
+                                    onClick = {
+                                        selectedBudget = budget
+                                        budgetExpanded = false
+                                    },
+                                )
+                            }
+                        }
+                    }
+                }
+
+                if (onDeleteRequested != null) {
+                    TextButton(
+                        onClick = onDeleteRequested,
+                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.DeleteOutline,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text("Delete Transaction")
+                    }
+                }
             }
         },
         confirmButton = {
             Button(
                 onClick = {
+                    val trimmedDesc = descText.trim()
                     val amount = CurrencyFormatter.parseInput(amountText)
-                    if (amount == null || amount <= 0.0) {
-                        showAmountError = true
+                    val cleanDate = dateText.trim()
+                    val parsedDate = runCatching { LocalDate.parse(cleanDate) }.getOrNull()
+
+                    if (trimmedDesc.isBlank()) showDescError = true
+                    if (amount == null || amount <= 0.0) showAmountError = true
+                    if (parsedDate == null) showDateError = true
+                    if (trimmedDesc.isBlank() || amount == null || amount <= 0.0 || parsedDate == null) {
                         return@Button
                     }
-                    onSave(type, amount, dateText.trim(), descText.trim().ifBlank { null }, selectedCategory?.uuid)
+
+                    val keptBudgetUuid = if (type == 2) selectedBudget?.uuid else null
+                    val keptBudgetItemUuid = if (type == 2 && keptBudgetUuid != null && keptBudgetUuid == initial?.budgetUuid) {
+                        initial.budgetItemUuid
+                    } else {
+                        null
+                    }
+                    onSave(
+                        type,
+                        amount,
+                        cleanDate,
+                        trimmedDesc,
+                        selectedCategory?.uuid,
+                        keptBudgetUuid,
+                        keptBudgetItemUuid,
+                    )
                 },
             ) {
-                Text("Save Entry")
+                Text(if (initial == null) "Save Entry" else "Save Changes")
             }
         },
         dismissButton = {

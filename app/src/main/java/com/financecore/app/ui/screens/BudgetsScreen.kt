@@ -1,6 +1,7 @@
 package com.financecore.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,14 +16,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccountBalanceWallet
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.ArrowUpward
-import androidx.compose.material.icons.rounded.Category
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -62,25 +63,30 @@ import com.financecore.app.ui.FinanceUiState
 import com.financecore.app.ui.components.AmountOutlinedTextField
 import com.financecore.app.ui.components.CurrencyText
 import com.financecore.app.ui.components.EmptyStateCard
-import com.financecore.app.ui.components.LeadingIconBadge
 import com.financecore.app.ui.components.LoadingStateView
 import com.financecore.app.ui.components.SegmentedToggle
 import com.financecore.app.ui.components.StatusPill
 import com.financecore.app.ui.theme.financeColors
+import com.financecore.app.ui.util.CategoryVisuals
 import com.financecore.app.ui.util.CurrencyFormatter
 import java.time.LocalDate
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BudgetsScreen(
     state: FinanceUiState,
-    onSaveCategory: (uuid: String?, type: Int, name: String, color: String?, description: String?) -> Unit,
-    onDeleteCategory: (String) -> Unit,
     onSaveBudget: (uuid: String?, name: String, startDate: String, endDate: String, status: Int) -> Unit,
     onDeleteBudget: (String) -> Unit,
-    onSaveBudgetItem: (uuid: String?, budgetUuid: String, categoryUuid: String, itemName: String, amount: Double, tag: String?) -> Unit,
+    onSaveBudgetItem: (
+        uuid: String?,
+        budgetUuid: String,
+        categoryUuid: String,
+        itemName: String,
+        amount: Double,
+        description: String?,
+        tag: String?,
+    ) -> Unit,
     onDeleteBudgetItem: (String) -> Unit,
 ) {
     if (state.isLoading) {
@@ -88,12 +94,12 @@ fun BudgetsScreen(
         return
     }
 
-    var selectedSection by remember { mutableStateOf(0) } // 0 = Budgets, 1 = Categories
-    var showCategoryDialog by remember { mutableStateOf(false) }
-    var showBudgetDialog by remember { mutableStateOf(false) }
+    var showCreateBudgetDialog by remember { mutableStateOf(false) }
+    var editingBudget by remember { mutableStateOf<BudgetEntity?>(null) }
     var addItemForBudgetUuid by remember { mutableStateOf<String?>(null) }
+    var editingBudgetItem by remember { mutableStateOf<BudgetItemEntity?>(null) }
     var budgetToDelete by remember { mutableStateOf<BudgetEntity?>(null) }
-    var categoryToDelete by remember { mutableStateOf<CategoryEntity?>(null) }
+    var itemToDelete by remember { mutableStateOf<BudgetItemEntity?>(null) }
 
     val categoryMap = state.categories.associateBy { it.uuid }
     val totalActivePlanned = state.budgets
@@ -101,111 +107,62 @@ fun BudgetsScreen(
         .sumOf { budget -> state.budgetItems.filter { it.budgetUuid == budget.uuid }.sumOf { it.amount } }
 
     Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-            ) {
-                SegmentedToggle(
-                    options = listOf(
-                        "Budgets (${state.budgets.size})",
-                        "Categories (${state.categories.size})",
-                    ),
-                    selectedIndex = selectedSection,
-                    onSelect = { selectedSection = it },
-                )
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 96.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            if (state.budgets.isNotEmpty()) {
+                item {
+                    BudgetsOverviewCard(
+                        activeCount = state.budgets.count { it.status == 1 },
+                        totalCount = state.budgets.size,
+                        totalPlanned = totalActivePlanned,
+                    )
+                }
             }
 
-            if (selectedSection == 0) {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 92.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    if (state.budgets.isNotEmpty()) {
-                        item {
-                            BudgetsOverviewCard(
-                                activeCount = state.budgets.count { it.status == 1 },
-                                totalCount = state.budgets.size,
-                                totalPlanned = totalActivePlanned,
-                            )
-                        }
-                    }
-
-                    if (state.budgets.isEmpty()) {
-                        item {
-                            EmptyStateCard(
-                                icon = Icons.Rounded.AccountBalanceWallet,
-                                title = "No budgets created yet",
-                                subtitle = "Set a monthly or custom date-range budget and add planned line items.",
-                                actionLabel = "New Budget",
-                                onAction = { showBudgetDialog = true },
-                            )
-                        }
-                    } else {
-                        items(state.budgets, key = { it.uuid }) { budget ->
-                            val items = state.budgetItems.filter { it.budgetUuid == budget.uuid }
-                            val planned = items.sumOf { it.amount }
-                            val actual = state.transactions
-                                .filter { it.type == 2 && it.date >= budget.startDate && it.date <= budget.endDate }
-                                .sumOf { it.amount }
-
-                            BudgetDetailCard(
-                                budget = budget,
-                                items = items,
-                                categoryMap = categoryMap,
-                                planned = planned,
-                                actual = actual,
-                                canAddItem = state.categories.isNotEmpty(),
-                                onAddItem = { addItemForBudgetUuid = budget.uuid },
-                                onDeleteBudget = { budgetToDelete = budget },
-                                onDeleteBudgetItem = onDeleteBudgetItem,
-                                onNeedCategory = { selectedSection = 1 },
-                            )
-                        }
-                    }
+            if (state.budgets.isEmpty()) {
+                item {
+                    EmptyStateCard(
+                        icon = Icons.Rounded.AccountBalanceWallet,
+                        title = "No budgets created yet",
+                        subtitle = "Set a monthly or custom date-range budget and add planned line items.",
+                        actionLabel = "New Budget",
+                        onAction = { showCreateBudgetDialog = true },
+                    )
                 }
             } else {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 92.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    if (state.categories.isEmpty()) {
-                        item {
-                            EmptyStateCard(
-                                icon = Icons.Rounded.Category,
-                                title = "No categories yet",
-                                subtitle = "Organize your income and expenses with reusable categories.",
-                                actionLabel = "New Category",
-                                onAction = { showCategoryDialog = true },
-                            )
-                        }
-                    } else {
-                        items(state.categories, key = { it.uuid }) { cat ->
-                            CategoryRowCard(
-                                category = cat,
-                                onDeleteClick = { categoryToDelete = cat },
-                            )
-                        }
-                    }
+                items(state.budgets, key = { it.uuid }) { budget ->
+                    val items = state.budgetItems.filter { it.budgetUuid == budget.uuid }
+                    val planned = items.sumOf { it.amount }
+                    val actual = state.transactions
+                        .filter { it.type == 2 && it.date >= budget.startDate && it.date <= budget.endDate }
+                        .sumOf { it.amount }
+
+                    BudgetDetailCard(
+                        budget = budget,
+                        items = items,
+                        categoryMap = categoryMap,
+                        planned = planned,
+                        actual = actual,
+                        canAddItem = state.categories.isNotEmpty(),
+                        onAddItem = { addItemForBudgetUuid = budget.uuid },
+                        onEditBudget = { editingBudget = budget },
+                        onDeleteBudget = { budgetToDelete = budget },
+                        onEditBudgetItem = { editingBudgetItem = it },
+                        onDeleteBudgetItem = { itemToDelete = it },
+                    )
                 }
             }
         }
 
         ExtendedFloatingActionButton(
-            onClick = {
-                if (selectedSection == 0) {
-                    showBudgetDialog = true
-                } else {
-                    showCategoryDialog = true
-                }
-            },
+            onClick = { showCreateBudgetDialog = true },
             icon = { Icon(Icons.Rounded.Add, contentDescription = null) },
             text = {
                 Text(
-                    text = if (selectedSection == 0) "New Budget" else "New Category",
+                    text = "New Budget",
                     fontWeight = FontWeight.SemiBold,
                 )
             },
@@ -217,33 +174,53 @@ fun BudgetsScreen(
         )
     }
 
-    if (showCategoryDialog) {
-        NewCategoryDialog(
-            onDismiss = { showCategoryDialog = false },
-            onSave = { type, name ->
-                onSaveCategory(null, type, name, null, null)
-                showCategoryDialog = false
+    if (showCreateBudgetDialog) {
+        BudgetFormDialog(
+            initial = null,
+            onDismiss = { showCreateBudgetDialog = false },
+            onSave = { name, start, end, status ->
+                onSaveBudget(null, name, start, end, status)
+                showCreateBudgetDialog = false
             },
         )
     }
 
-    if (showBudgetDialog) {
-        NewBudgetDialog(
-            onDismiss = { showBudgetDialog = false },
-            onSave = { name, start, end ->
-                onSaveBudget(null, name, start, end, 1)
-                showBudgetDialog = false
+    editingBudget?.let { target ->
+        BudgetFormDialog(
+            initial = target,
+            onDismiss = { editingBudget = null },
+            onSave = { name, start, end, status ->
+                onSaveBudget(target.uuid, name, start, end, status)
+                editingBudget = null
             },
         )
     }
 
     addItemForBudgetUuid?.let { budgetUuid ->
-        NewBudgetItemDialog(
+        BudgetItemFormDialog(
+            initial = null,
             categories = state.categories,
             onDismiss = { addItemForBudgetUuid = null },
-            onSave = { catUuid, itemName, amount, tag ->
-                onSaveBudgetItem(null, budgetUuid, catUuid, itemName, amount, tag)
+            onSave = { catUuid, itemName, amount, description, tag ->
+                onSaveBudgetItem(null, budgetUuid, catUuid, itemName, amount, description, tag)
                 addItemForBudgetUuid = null
+            },
+            onDeleteRequested = null,
+        )
+    }
+
+    editingBudgetItem?.let { target ->
+        BudgetItemFormDialog(
+            initial = target,
+            categories = state.categories,
+            onDismiss = { editingBudgetItem = null },
+            onSave = { catUuid, itemName, amount, description, tag ->
+                onSaveBudgetItem(target.uuid, target.budgetUuid, catUuid, itemName, amount, description, tag)
+                editingBudgetItem = null
+            },
+            onDeleteRequested = {
+                editingBudgetItem = null
+                itemToDelete = target
             },
         )
     }
@@ -271,16 +248,16 @@ fun BudgetsScreen(
         )
     }
 
-    categoryToDelete?.let { target ->
+    itemToDelete?.let { target ->
         AlertDialog(
-            onDismissRequest = { categoryToDelete = null },
-            title = { Text("Delete category?") },
-            text = { Text("Remove category \"${target.name}\"? Existing transactions will remain.") },
+            onDismissRequest = { itemToDelete = null },
+            title = { Text("Delete budget item?") },
+            text = { Text("Remove \"${target.itemName}\" (${CurrencyFormatter.format(target.amount)})? This will queue for sync.") },
             confirmButton = {
                 Button(
                     onClick = {
-                        onDeleteCategory(target.uuid)
-                        categoryToDelete = null
+                        onDeleteBudgetItem(target.uuid)
+                        itemToDelete = null
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.error,
@@ -289,7 +266,7 @@ fun BudgetsScreen(
                 ) { Text("Delete") }
             },
             dismissButton = {
-                TextButton(onClick = { categoryToDelete = null }) { Text("Cancel") }
+                TextButton(onClick = { itemToDelete = null }) { Text("Cancel") }
             },
         )
     }
@@ -347,9 +324,10 @@ private fun BudgetDetailCard(
     actual: Double,
     canAddItem: Boolean,
     onAddItem: () -> Unit,
+    onEditBudget: () -> Unit,
     onDeleteBudget: () -> Unit,
-    onDeleteBudgetItem: (String) -> Unit,
-    onNeedCategory: () -> Unit,
+    onEditBudgetItem: (BudgetItemEntity) -> Unit,
+    onDeleteBudgetItem: (BudgetItemEntity) -> Unit,
 ) {
     val ratio = if (planned > 0.0) (actual / planned).toFloat() else 0f
     val clampedProgress = ratio.coerceIn(0f, 1f)
@@ -414,16 +392,29 @@ private fun BudgetDetailCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                IconButton(
-                    onClick = onDeleteBudget,
-                    modifier = Modifier.size(34.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.DeleteOutline,
-                        contentDescription = "Delete Budget",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(20.dp),
-                    )
+                Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                    IconButton(
+                        onClick = onEditBudget,
+                        modifier = Modifier.size(34.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Edit,
+                            contentDescription = "Edit Budget",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(19.dp),
+                        )
+                    }
+                    IconButton(
+                        onClick = onDeleteBudget,
+                        modifier = Modifier.size(34.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.DeleteOutline,
+                            contentDescription = "Delete Budget",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
                 }
             }
 
@@ -493,11 +484,14 @@ private fun BudgetDetailCard(
                 Spacer(Modifier.height(8.dp))
 
                 items.forEach { item ->
-                    val catName = categoryMap[item.categoryUuid]?.name
+                    val cat = categoryMap[item.categoryUuid]
+                    val catName = cat?.name
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 4.dp),
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable { onEditBudgetItem(item) }
+                            .padding(vertical = 6.dp, horizontal = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
@@ -508,7 +502,11 @@ private fun BudgetDetailCard(
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
-                            val meta = listOfNotNull(catName, item.tag?.takeIf { it.isNotBlank() }).joinToString(" • ")
+                            val meta = listOfNotNull(
+                                catName,
+                                item.tag?.takeIf { it.isNotBlank() },
+                                item.description?.takeIf { it.isNotBlank() },
+                            ).joinToString(" • ")
                             if (meta.isNotBlank()) {
                                 Text(
                                     text = meta,
@@ -527,8 +525,19 @@ private fun BudgetDetailCard(
                             textAlign = TextAlign.End,
                         )
                         IconButton(
-                            onClick = { onDeleteBudgetItem(item.uuid) },
-                            modifier = Modifier.size(32.dp),
+                            onClick = { onEditBudgetItem(item) },
+                            modifier = Modifier.size(30.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Edit,
+                                contentDescription = "Edit Budget Item",
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(17.dp),
+                            )
+                        }
+                        IconButton(
+                            onClick = { onDeleteBudgetItem(item) },
+                            modifier = Modifier.size(30.dp),
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.DeleteOutline,
@@ -558,68 +567,11 @@ private fun BudgetDetailCard(
                     Text("Add Budget Item")
                 }
             } else {
-                TextButton(
-                    onClick = onNeedCategory,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text("Create a category first to add budget items")
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun CategoryRowCard(
-    category: CategoryEntity,
-    onDeleteClick: () -> Unit,
-) {
-    val isIncome = category.type == 1
-    val accent = if (isIncome) MaterialTheme.financeColors.income else MaterialTheme.financeColors.expense
-    val container = if (isIncome) MaterialTheme.financeColors.incomeContainer else MaterialTheme.financeColors.expenseContainer
-
-    OutlinedCard(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 14.dp, end = 6.dp, top = 12.dp, bottom = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            LeadingIconBadge(
-                icon = if (isIncome) Icons.Rounded.ArrowDownward else Icons.Rounded.ArrowUpward,
-                containerColor = container,
-                contentColor = accent,
-            )
-            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = category.name,
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Spacer(Modifier.height(2.dp))
-                StatusPill(
-                    label = if (isIncome) "Income" else "Expense",
-                    containerColor = container,
-                    contentColor = accent,
-                )
-            }
-            IconButton(
-                onClick = onDeleteClick,
-                modifier = Modifier.size(36.dp),
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.DeleteOutline,
-                    contentDescription = "Delete Category",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(20.dp),
+                    text = "Add categories in Settings before creating budget items.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(vertical = 4.dp),
                 )
             }
         }
@@ -627,95 +579,69 @@ private fun CategoryRowCard(
 }
 
 @Composable
-private fun NewCategoryDialog(
+private fun BudgetFormDialog(
+    initial: BudgetEntity?,
     onDismiss: () -> Unit,
-    onSave: (type: Int, name: String) -> Unit,
-) {
-    var name by remember { mutableStateOf("") }
-    var type by remember { mutableStateOf(2) }
-    var showError by remember { mutableStateOf(false) }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("New Category", fontWeight = FontWeight.Bold) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                SegmentedToggle(
-                    options = listOf("Expense", "Income"),
-                    selectedIndex = if (type == 2) 0 else 1,
-                    onSelect = { idx -> type = if (idx == 0) 2 else 1 },
-                )
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = {
-                        name = it
-                        showError = false
-                    },
-                    label = { Text("Category Name") },
-                    singleLine = true,
-                    isError = showError,
-                    supportingText = if (showError) ({ Text("Please enter a category name") }) else null,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = {
-                    val trimmed = name.trim()
-                    if (trimmed.isBlank()) {
-                        showError = true
-                        return@Button
-                    }
-                    onSave(type, trimmed)
-                },
-            ) { Text("Save") }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
-    )
-}
-
-@Composable
-private fun NewBudgetDialog(
-    onDismiss: () -> Unit,
-    onSave: (name: String, start: String, end: String) -> Unit,
+    onSave: (name: String, start: String, end: String, status: Int) -> Unit,
 ) {
     val today = LocalDate.now()
-    var name by remember { mutableStateOf("") }
-    var start by remember { mutableStateOf(today.withDayOfMonth(1).toString()) }
-    var end by remember { mutableStateOf(today.withDayOfMonth(today.lengthOfMonth()).toString()) }
-    var showError by remember { mutableStateOf(false) }
+    var name by remember(initial) { mutableStateOf(initial?.budgetName ?: "") }
+    var start by remember(initial) { mutableStateOf(initial?.startDate ?: today.withDayOfMonth(1).toString()) }
+    var end by remember(initial) { mutableStateOf(initial?.endDate ?: today.withDayOfMonth(today.lengthOfMonth()).toString()) }
+    var status by remember(initial) { mutableStateOf(initial?.status ?: 1) }
+    var showNameError by remember { mutableStateOf(false) }
+    var dateError by remember { mutableStateOf<String?>(null) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("New Budget", fontWeight = FontWeight.Bold) },
+        title = {
+            Text(
+                text = if (initial == null) "New Budget" else "Edit Budget",
+                fontWeight = FontWeight.Bold,
+            )
+        },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (initial != null) {
+                    SegmentedToggle(
+                        options = listOf("Active", "Archived"),
+                        selectedIndex = if (status == 1) 0 else 1,
+                        onSelect = { idx -> status = if (idx == 0) 1 else 0 },
+                    )
+                }
                 OutlinedTextField(
                     value = name,
                     onValueChange = {
                         name = it
-                        showError = false
+                        showNameError = false
                     },
                     label = { Text("Budget Name") },
                     placeholder = { Text("e.g. Monthly Essentials") },
                     singleLine = true,
-                    isError = showError,
-                    supportingText = if (showError) ({ Text("Please enter a budget name") }) else null,
+                    isError = showNameError,
+                    supportingText = if (showNameError) ({ Text("Please enter a budget name") }) else null,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = start,
-                    onValueChange = { start = it },
+                    onValueChange = {
+                        start = it
+                        dateError = null
+                    },
                     label = { Text("Start Date (YYYY-MM-DD)") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = end,
-                    onValueChange = { end = it },
+                    onValueChange = {
+                        end = it
+                        dateError = null
+                    },
                     label = { Text("End Date (YYYY-MM-DD)") },
                     singleLine = true,
+                    isError = dateError != null,
+                    supportingText = dateError?.let { msg -> { Text(msg) } },
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -724,13 +650,22 @@ private fun NewBudgetDialog(
             Button(
                 onClick = {
                     val trimmed = name.trim()
-                    if (trimmed.isBlank()) {
-                        showError = true
+                    val cleanStart = start.trim()
+                    val cleanEnd = end.trim()
+                    if (trimmed.isBlank()) showNameError = true
+                    val startDate = runCatching { LocalDate.parse(cleanStart) }.getOrNull()
+                    val endDate = runCatching { LocalDate.parse(cleanEnd) }.getOrNull()
+                    if (startDate == null || endDate == null) {
+                        dateError = "Enter valid YYYY-MM-DD dates"
+                    } else if (endDate.isBefore(startDate)) {
+                        dateError = "End date must be on or after start date"
+                    }
+                    if (trimmed.isBlank() || startDate == null || endDate == null || endDate.isBefore(startDate)) {
                         return@Button
                     }
-                    onSave(trimmed, start.trim(), end.trim())
+                    onSave(trimmed, cleanStart, cleanEnd, status)
                 },
-            ) { Text("Save Budget") }
+            ) { Text(if (initial == null) "Save Budget" else "Save Changes") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )
@@ -738,26 +673,44 @@ private fun NewBudgetDialog(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun NewBudgetItemDialog(
+private fun BudgetItemFormDialog(
+    initial: BudgetItemEntity?,
     categories: List<CategoryEntity>,
     onDismiss: () -> Unit,
-    onSave: (categoryUuid: String, itemName: String, amount: Double, tag: String?) -> Unit,
+    onSave: (categoryUuid: String, itemName: String, amount: Double, description: String?, tag: String?) -> Unit,
+    onDeleteRequested: (() -> Unit)?,
 ) {
-    var itemName by remember { mutableStateOf("") }
-    var amountText by remember { mutableStateOf("") }
-    var tag by remember { mutableStateOf("") }
+    var itemName by remember(initial) { mutableStateOf(initial?.itemName ?: "") }
+    var amountText by remember(initial) {
+        mutableStateOf(initial?.let { CurrencyFormatter.formatEditable(it.amount) } ?: "")
+    }
+    var tag by remember(initial) { mutableStateOf(initial?.tag ?: "") }
+    var description by remember(initial) { mutableStateOf(initial?.description ?: "") }
     var showNameError by remember { mutableStateOf(false) }
     var showAmountError by remember { mutableStateOf(false) }
 
     val preferredCategories = categories.sortedByDescending { it.type == 2 }
-    var selectedCategory by remember(categories) { mutableStateOf(preferredCategories.firstOrNull()) }
+    var selectedCategory by remember(initial, categories) {
+        mutableStateOf(
+            initial?.categoryUuid?.let { uuid -> preferredCategories.firstOrNull { it.uuid == uuid } }
+                ?: preferredCategories.firstOrNull()
+        )
+    }
     var dropdownExpanded by remember { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("New Budget Item", fontWeight = FontWeight.Bold) },
+        title = {
+            Text(
+                text = if (initial == null) "New Budget Item" else "Edit Budget Item",
+                fontWeight = FontWeight.Bold,
+            )
+        },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 OutlinedTextField(
                     value = itemName,
                     onValueChange = {
@@ -806,7 +759,16 @@ private fun NewBudgetItemDialog(
                         onDismissRequest = { dropdownExpanded = false },
                     ) {
                         preferredCategories.forEach { cat ->
+                            val badge = CategoryVisuals.resolveBadgeStyle(category = cat, fallbackType = cat.type)
                             DropdownMenuItem(
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = badge.icon,
+                                        contentDescription = null,
+                                        tint = badge.contentColor,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                },
                                 text = { Text(cat.name) },
                                 onClick = {
                                     selectedCategory = cat
@@ -824,6 +786,29 @@ private fun NewBudgetItemDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
+
+                OutlinedTextField(
+                    value = description,
+                    onValueChange = { description = it },
+                    label = { Text("Notes (optional)") },
+                    maxLines = 2,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+
+                if (onDeleteRequested != null) {
+                    TextButton(
+                        onClick = onDeleteRequested,
+                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.DeleteOutline,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text("Delete Budget Item")
+                    }
+                }
             }
         },
         confirmButton = {
@@ -835,9 +820,15 @@ private fun NewBudgetItemDialog(
                     if (trimmedName.isBlank()) showNameError = true
                     if (amt == null || amt <= 0.0) showAmountError = true
                     if (trimmedName.isBlank() || amt == null || amt <= 0.0 || catUuid == null) return@Button
-                    onSave(catUuid, trimmedName, amt, tag.trim().ifBlank { null })
+                    onSave(
+                        catUuid,
+                        trimmedName,
+                        amt,
+                        description.trim().ifBlank { null },
+                        tag.trim().ifBlank { null },
+                    )
                 },
-            ) { Text("Add Item") }
+            ) { Text(if (initial == null) "Add Item" else "Save Changes") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )

@@ -79,12 +79,20 @@ class FinanceViewModel(private val container: AppContainer) : ViewModel() {
         initialValue = FinanceUiState(),
     )
 
-    fun saveCategory(uuid: String?, type: Int, name: String, color: String?, description: String?) = launchSafe {
+    fun saveCategory(
+        uuid: String?,
+        type: Int,
+        name: String,
+        color: String?,
+        icon: String? = null,
+        description: String? = null,
+    ) = launchSafe {
         container.categoryRepository.saveCategory(
             uuid = uuid,
             type = type,
             name = name,
             color = color,
+            icon = icon,
             description = description,
         )
         _events.emit("Category saved offline.")
@@ -139,6 +147,7 @@ class FinanceViewModel(private val container: AppContainer) : ViewModel() {
         categoryUuid: String,
         itemName: String,
         amount: Double,
+        description: String? = null,
         tag: String?,
     ) = launchSafe {
         container.budgetRepository.saveBudgetItem(
@@ -147,6 +156,7 @@ class FinanceViewModel(private val container: AppContainer) : ViewModel() {
             categoryUuid = categoryUuid,
             itemName = itemName,
             amount = amount,
+            description = description,
             tag = tag,
         )
         _events.emit("Budget item saved offline.")
