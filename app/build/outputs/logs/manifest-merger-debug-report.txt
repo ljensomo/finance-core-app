@@ -1,0 +1,364 @@
+-- Merging decision tree log ---
+manifest
+ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:2:1-26:12
+INJECTED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:2:1-26:12
+INJECTED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:2:1-26:12
+INJECTED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:2:1-26:12
+MERGED from [androidx.navigation:navigation-common:2.6.0] C:\Users\ensom\.gradle\caches\transforms-3\c5993d43992534471aefd4a6d094ee15\transformed\navigation-common-2.6.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-runtime:2.6.0] C:\Users\ensom\.gradle\caches\transforms-3\2d3af34a8d0fcc1f5cc7b5a3aa06b45f\transformed\navigation-runtime-2.6.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-common-ktx:2.6.0] C:\Users\ensom\.gradle\caches\transforms-3\8bfa72fc0e7bda5d8cfa287db916b1ae\transformed\navigation-common-ktx-2.6.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-runtime-ktx:2.6.0] C:\Users\ensom\.gradle\caches\transforms-3\c54497ff35eeccece508831b6f6dde71\transformed\navigation-runtime-ktx-2.6.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-compose:2.6.0] C:\Users\ensom\.gradle\caches\transforms-3\10b16551d3ce4f44d63527005fcf4ea7\transformed\navigation-compose-2.6.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.material3:material3:1.1.1] C:\Users\ensom\.gradle\caches\transforms-3\16ff21ec5d8917a23146668d1ff764e7\transformed\material3-1.1.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.activity:activity:1.7.2] C:\Users\ensom\.gradle\caches\transforms-3\179fbdcd3a8e7f896a23ccd600104517\transformed\activity-1.7.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.activity:activity-ktx:1.7.2] C:\Users\ensom\.gradle\caches\transforms-3\073d885b7242f4b07ba53231c4541487\transformed\activity-ktx-1.7.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.material:material-ripple-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\01e00ad63956bd4d6cd8f1311a1fb0e9\transformed\material-ripple-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-core-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\bbdaa58b526c17f2b12784274e77d168\transformed\material-icons-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-extended-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\3fb4a3f6634697f52b71f312467467a3\transformed\material-icons-extended-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\b26283aaeb1f3e822d04fbf864318090\transformed\material-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-core-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\dc910bded833715938c5dea9c605917a\transformed\animation-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\f5d2f4056e47a37a7274be3fab68c8cb\transformed\animation-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\cb1b822f6dfc1653b02e8c960c26ed66\transformed\foundation-layout-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\257207336b17883eb681a40ce5c923e4\transformed\foundation-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\45b499a82554127c381da9163010af7e\transformed\ui-tooling-data-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-unit-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\ad7cacbc77010d218d538f6b4044046a\transformed\ui-unit-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-geometry-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\b33c0a9fe76c0eff0c6ee22f79511ba6\transformed\ui-geometry-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-util-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\5f4d0b96872c8e5420cbfc633bea4bdf\transformed\ui-util-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-text-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\9d6a963be2bfc79c6e35d3253fff3d74\transformed\ui-text-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\6c5835c04d5d665a2233559704c01778\transformed\ui-tooling-preview-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.ui:ui-graphics-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\636512a0ade12a726dd718c6dad5bc96\transformed\ui-graphics-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\fc345f4f369843a6aaee789fe7b66f5b\transformed\ui-tooling-release\AndroidManifest.xml:17:1-28:12
+MERGED from [androidx.activity:activity-compose:1.7.2] C:\Users\ensom\.gradle\caches\transforms-3\a59228761cbb2aec8742e7e04adf6796\transformed\activity-compose-1.7.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\ensom\.gradle\caches\transforms-3\b8bdc15e0065c228ddc36491487c830a\transformed\emoji2-1.4.0\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\6d7e49f4807cff6f074aa199cad8230a\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\4df207adc9af064dfb8b48566dee58eb\transformed\lifecycle-livedata-core-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\ensom\.gradle\caches\transforms-3\199e0c4b6b51239e7510942fe5026355\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\ensom\.gradle\caches\transforms-3\850a62f70324840a7a78cabaef50d5c3\transformed\savedstate-1.2.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\dfb281ca2b9d1883080a0ce2f48e0bde\transformed\lifecycle-viewmodel-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\6c5db78eb893f990c616c07b3cc0c834\transformed\lifecycle-viewmodel-savedstate-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\4eaf44f7d436822429d24323c833776d\transformed\lifecycle-viewmodel-ktx-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\e763a0dc1d1549c6df34d7f9da8541cf\transformed\lifecycle-runtime-2.6.2\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\003378cf2adb6d432d66cc860eed0554\transformed\lifecycle-viewmodel-compose-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\3a71b867fc9576a3585d0c265a613744\transformed\lifecycle-runtime-ktx-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\13b89758cd3455b71404e27bce03459f\transformed\lifecycle-runtime-compose-2.6.2\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\34423c3f7c016cb708ef60f3fe2fa7d2\transformed\ui-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\b0505540c6b8303af0e28b3393ca26f5\transformed\autofill-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.core:core:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\091687aa6263d957d1386f373f1cf00e\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.core:core-ktx:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\e141e4f02f9dde52ddd4555a3a426bed\transformed\core-ktx-1.10.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.room:room-runtime:2.6.1] C:\Users\ensom\.gradle\caches\transforms-3\daa18f25f1989db50d53ec5c58df0084\transformed\room-runtime-2.6.1\AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.room:room-ktx:2.6.1] C:\Users\ensom\.gradle\caches\transforms-3\4ac104a4986a01cf43dd60e14c800a76\transformed\room-ktx-2.6.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.datastore:datastore-preferences:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\30541c0b22d10b1b333a34c3eb82e018\transformed\datastore-preferences-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.sqlite:sqlite-framework:2.4.0] C:\Users\ensom\.gradle\caches\transforms-3\14c5023742d7e2e09a414c54df7d1aa6\transformed\sqlite-framework-2.4.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.sqlite:sqlite:2.4.0] C:\Users\ensom\.gradle\caches\transforms-3\a08189853076f045d0036d8eb127b913\transformed\sqlite-2.4.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.datastore:datastore:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\ab5561b04278f78da902be7d4be003ee\transformed\datastore-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\81601e49cceac1f9ea892a008a992f45\transformed\annotation-experimental-1.3.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\e1ba7c28543e8dd5c20cd1d2ada33183\transformed\runtime-saveable-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\ef9adfaf9424e1738ab2f5380a92393e\transformed\runtime-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\ensom\.gradle\caches\transforms-3\8e76d376e401f8cfa6da59d4d3e5fac5\transformed\core-runtime-2.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\1502fe1f50fb3f40b5a4d1df6e284cbb\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\ensom\.gradle\caches\transforms-3\57eae22694c3e8109496460ade124772\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\ensom\.gradle\caches\transforms-3\ef7da55ea4651f244b7dbfa73e43ef4a\transformed\startup-runtime-1.1.1\AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\32c669b1582eed1d1476dbc5c25f49c1\transformed\tracing-1.0.0\AndroidManifest.xml:17:1-24:12
+	package
+		INJECTED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml
+	android:versionName
+		INJECTED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml
+	android:versionCode
+		INJECTED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:2:11-69
+uses-permission#android.permission.INTERNET
+ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:4:5-67
+	android:name
+		ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:4:22-64
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:5:5-79
+	android:name
+		ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:5:22-76
+application
+ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:7:5-25:19
+INJECTED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:7:5-25:19
+MERGED from [androidx.compose.ui:ui-tooling-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\fc345f4f369843a6aaee789fe7b66f5b\transformed\ui-tooling-release\AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.compose.ui:ui-tooling-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\fc345f4f369843a6aaee789fe7b66f5b\transformed\ui-tooling-release\AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\ensom\.gradle\caches\transforms-3\b8bdc15e0065c228ddc36491487c830a\transformed\emoji2-1.4.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\ensom\.gradle\caches\transforms-3\b8bdc15e0065c228ddc36491487c830a\transformed\emoji2-1.4.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\6d7e49f4807cff6f074aa199cad8230a\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\6d7e49f4807cff6f074aa199cad8230a\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\AndroidManifest.xml:28:5-89
+MERGED from [androidx.room:room-runtime:2.6.1] C:\Users\ensom\.gradle\caches\transforms-3\daa18f25f1989db50d53ec5c58df0084\transformed\room-runtime-2.6.1\AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.room:room-runtime:2.6.1] C:\Users\ensom\.gradle\caches\transforms-3\daa18f25f1989db50d53ec5c58df0084\transformed\room-runtime-2.6.1\AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\ensom\.gradle\caches\transforms-3\57eae22694c3e8109496460ade124772\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\ensom\.gradle\caches\transforms-3\57eae22694c3e8109496460ade124772\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\ensom\.gradle\caches\transforms-3\ef7da55ea4651f244b7dbfa73e43ef4a\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\ensom\.gradle\caches\transforms-3\ef7da55ea4651f244b7dbfa73e43ef4a\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+	android:extractNativeLibs
+		INJECTED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:14:9-35
+	android:label
+		ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:12:9-41
+	android:roundIcon
+		ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:11:9-54
+	android:icon
+		ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:10:9-43
+	android:allowBackup
+		ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:9:9-36
+	android:theme
+		ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:15:9-52
+	android:networkSecurityConfig
+		ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:13:9-69
+	android:name
+		ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:8:9-39
+activity#com.financecore.app.MainActivity
+ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:16:9-24:20
+	android:exported
+		ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:18:13-36
+	android:theme
+		ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:19:13-56
+	android:name
+		ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:17:13-41
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:20:13-23:29
+action#android.intent.action.MAIN
+ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:21:17-69
+	android:name
+		ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:21:25-66
+category#android.intent.category.LAUNCHER
+ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:22:17-77
+	android:name
+		ADDED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml:22:27-74
+uses-sdk
+INJECTED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml
+INJECTED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml
+MERGED from [androidx.navigation:navigation-common:2.6.0] C:\Users\ensom\.gradle\caches\transforms-3\c5993d43992534471aefd4a6d094ee15\transformed\navigation-common-2.6.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common:2.6.0] C:\Users\ensom\.gradle\caches\transforms-3\c5993d43992534471aefd4a6d094ee15\transformed\navigation-common-2.6.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-runtime:2.6.0] C:\Users\ensom\.gradle\caches\transforms-3\2d3af34a8d0fcc1f5cc7b5a3aa06b45f\transformed\navigation-runtime-2.6.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-runtime:2.6.0] C:\Users\ensom\.gradle\caches\transforms-3\2d3af34a8d0fcc1f5cc7b5a3aa06b45f\transformed\navigation-runtime-2.6.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common-ktx:2.6.0] C:\Users\ensom\.gradle\caches\transforms-3\8bfa72fc0e7bda5d8cfa287db916b1ae\transformed\navigation-common-ktx-2.6.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common-ktx:2.6.0] C:\Users\ensom\.gradle\caches\transforms-3\8bfa72fc0e7bda5d8cfa287db916b1ae\transformed\navigation-common-ktx-2.6.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-runtime-ktx:2.6.0] C:\Users\ensom\.gradle\caches\transforms-3\c54497ff35eeccece508831b6f6dde71\transformed\navigation-runtime-ktx-2.6.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-runtime-ktx:2.6.0] C:\Users\ensom\.gradle\caches\transforms-3\c54497ff35eeccece508831b6f6dde71\transformed\navigation-runtime-ktx-2.6.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-compose:2.6.0] C:\Users\ensom\.gradle\caches\transforms-3\10b16551d3ce4f44d63527005fcf4ea7\transformed\navigation-compose-2.6.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-compose:2.6.0] C:\Users\ensom\.gradle\caches\transforms-3\10b16551d3ce4f44d63527005fcf4ea7\transformed\navigation-compose-2.6.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3:1.1.1] C:\Users\ensom\.gradle\caches\transforms-3\16ff21ec5d8917a23146668d1ff764e7\transformed\material3-1.1.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3:1.1.1] C:\Users\ensom\.gradle\caches\transforms-3\16ff21ec5d8917a23146668d1ff764e7\transformed\material3-1.1.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.7.2] C:\Users\ensom\.gradle\caches\transforms-3\179fbdcd3a8e7f896a23ccd600104517\transformed\activity-1.7.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.7.2] C:\Users\ensom\.gradle\caches\transforms-3\179fbdcd3a8e7f896a23ccd600104517\transformed\activity-1.7.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity-ktx:1.7.2] C:\Users\ensom\.gradle\caches\transforms-3\073d885b7242f4b07ba53231c4541487\transformed\activity-ktx-1.7.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity-ktx:1.7.2] C:\Users\ensom\.gradle\caches\transforms-3\073d885b7242f4b07ba53231c4541487\transformed\activity-ktx-1.7.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\01e00ad63956bd4d6cd8f1311a1fb0e9\transformed\material-ripple-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\01e00ad63956bd4d6cd8f1311a1fb0e9\transformed\material-ripple-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\bbdaa58b526c17f2b12784274e77d168\transformed\material-icons-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\bbdaa58b526c17f2b12784274e77d168\transformed\material-icons-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-extended-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\3fb4a3f6634697f52b71f312467467a3\transformed\material-icons-extended-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-extended-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\3fb4a3f6634697f52b71f312467467a3\transformed\material-icons-extended-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\b26283aaeb1f3e822d04fbf864318090\transformed\material-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\b26283aaeb1f3e822d04fbf864318090\transformed\material-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\dc910bded833715938c5dea9c605917a\transformed\animation-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\dc910bded833715938c5dea9c605917a\transformed\animation-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\f5d2f4056e47a37a7274be3fab68c8cb\transformed\animation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\f5d2f4056e47a37a7274be3fab68c8cb\transformed\animation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\cb1b822f6dfc1653b02e8c960c26ed66\transformed\foundation-layout-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\cb1b822f6dfc1653b02e8c960c26ed66\transformed\foundation-layout-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\257207336b17883eb681a40ce5c923e4\transformed\foundation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\257207336b17883eb681a40ce5c923e4\transformed\foundation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\45b499a82554127c381da9163010af7e\transformed\ui-tooling-data-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\45b499a82554127c381da9163010af7e\transformed\ui-tooling-data-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\ad7cacbc77010d218d538f6b4044046a\transformed\ui-unit-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\ad7cacbc77010d218d538f6b4044046a\transformed\ui-unit-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\b33c0a9fe76c0eff0c6ee22f79511ba6\transformed\ui-geometry-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\b33c0a9fe76c0eff0c6ee22f79511ba6\transformed\ui-geometry-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\5f4d0b96872c8e5420cbfc633bea4bdf\transformed\ui-util-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\5f4d0b96872c8e5420cbfc633bea4bdf\transformed\ui-util-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\9d6a963be2bfc79c6e35d3253fff3d74\transformed\ui-text-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\9d6a963be2bfc79c6e35d3253fff3d74\transformed\ui-text-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\6c5835c04d5d665a2233559704c01778\transformed\ui-tooling-preview-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\6c5835c04d5d665a2233559704c01778\transformed\ui-tooling-preview-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\636512a0ade12a726dd718c6dad5bc96\transformed\ui-graphics-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\636512a0ade12a726dd718c6dad5bc96\transformed\ui-graphics-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\fc345f4f369843a6aaee789fe7b66f5b\transformed\ui-tooling-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\fc345f4f369843a6aaee789fe7b66f5b\transformed\ui-tooling-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity-compose:1.7.2] C:\Users\ensom\.gradle\caches\transforms-3\a59228761cbb2aec8742e7e04adf6796\transformed\activity-compose-1.7.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity-compose:1.7.2] C:\Users\ensom\.gradle\caches\transforms-3\a59228761cbb2aec8742e7e04adf6796\transformed\activity-compose-1.7.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\ensom\.gradle\caches\transforms-3\b8bdc15e0065c228ddc36491487c830a\transformed\emoji2-1.4.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\ensom\.gradle\caches\transforms-3\b8bdc15e0065c228ddc36491487c830a\transformed\emoji2-1.4.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\6d7e49f4807cff6f074aa199cad8230a\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\6d7e49f4807cff6f074aa199cad8230a\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\4df207adc9af064dfb8b48566dee58eb\transformed\lifecycle-livedata-core-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\4df207adc9af064dfb8b48566dee58eb\transformed\lifecycle-livedata-core-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\ensom\.gradle\caches\transforms-3\199e0c4b6b51239e7510942fe5026355\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\ensom\.gradle\caches\transforms-3\199e0c4b6b51239e7510942fe5026355\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\ensom\.gradle\caches\transforms-3\850a62f70324840a7a78cabaef50d5c3\transformed\savedstate-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\ensom\.gradle\caches\transforms-3\850a62f70324840a7a78cabaef50d5c3\transformed\savedstate-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\dfb281ca2b9d1883080a0ce2f48e0bde\transformed\lifecycle-viewmodel-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\dfb281ca2b9d1883080a0ce2f48e0bde\transformed\lifecycle-viewmodel-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\6c5db78eb893f990c616c07b3cc0c834\transformed\lifecycle-viewmodel-savedstate-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\6c5db78eb893f990c616c07b3cc0c834\transformed\lifecycle-viewmodel-savedstate-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\4eaf44f7d436822429d24323c833776d\transformed\lifecycle-viewmodel-ktx-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\4eaf44f7d436822429d24323c833776d\transformed\lifecycle-viewmodel-ktx-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\e763a0dc1d1549c6df34d7f9da8541cf\transformed\lifecycle-runtime-2.6.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\e763a0dc1d1549c6df34d7f9da8541cf\transformed\lifecycle-runtime-2.6.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\003378cf2adb6d432d66cc860eed0554\transformed\lifecycle-viewmodel-compose-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\003378cf2adb6d432d66cc860eed0554\transformed\lifecycle-viewmodel-compose-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\3a71b867fc9576a3585d0c265a613744\transformed\lifecycle-runtime-ktx-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\3a71b867fc9576a3585d0c265a613744\transformed\lifecycle-runtime-ktx-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\13b89758cd3455b71404e27bce03459f\transformed\lifecycle-runtime-compose-2.6.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\13b89758cd3455b71404e27bce03459f\transformed\lifecycle-runtime-compose-2.6.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\34423c3f7c016cb708ef60f3fe2fa7d2\transformed\ui-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\34423c3f7c016cb708ef60f3fe2fa7d2\transformed\ui-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\b0505540c6b8303af0e28b3393ca26f5\transformed\autofill-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\b0505540c6b8303af0e28b3393ca26f5\transformed\autofill-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\091687aa6263d957d1386f373f1cf00e\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\091687aa6263d957d1386f373f1cf00e\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.core:core-ktx:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\e141e4f02f9dde52ddd4555a3a426bed\transformed\core-ktx-1.10.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\e141e4f02f9dde52ddd4555a3a426bed\transformed\core-ktx-1.10.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.room:room-runtime:2.6.1] C:\Users\ensom\.gradle\caches\transforms-3\daa18f25f1989db50d53ec5c58df0084\transformed\room-runtime-2.6.1\AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-runtime:2.6.1] C:\Users\ensom\.gradle\caches\transforms-3\daa18f25f1989db50d53ec5c58df0084\transformed\room-runtime-2.6.1\AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-ktx:2.6.1] C:\Users\ensom\.gradle\caches\transforms-3\4ac104a4986a01cf43dd60e14c800a76\transformed\room-ktx-2.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.room:room-ktx:2.6.1] C:\Users\ensom\.gradle\caches\transforms-3\4ac104a4986a01cf43dd60e14c800a76\transformed\room-ktx-2.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-preferences:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\30541c0b22d10b1b333a34c3eb82e018\transformed\datastore-preferences-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.datastore:datastore-preferences:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\30541c0b22d10b1b333a34c3eb82e018\transformed\datastore-preferences-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.sqlite:sqlite-framework:2.4.0] C:\Users\ensom\.gradle\caches\transforms-3\14c5023742d7e2e09a414c54df7d1aa6\transformed\sqlite-framework-2.4.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-framework:2.4.0] C:\Users\ensom\.gradle\caches\transforms-3\14c5023742d7e2e09a414c54df7d1aa6\transformed\sqlite-framework-2.4.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite:2.4.0] C:\Users\ensom\.gradle\caches\transforms-3\a08189853076f045d0036d8eb127b913\transformed\sqlite-2.4.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite:2.4.0] C:\Users\ensom\.gradle\caches\transforms-3\a08189853076f045d0036d8eb127b913\transformed\sqlite-2.4.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\ab5561b04278f78da902be7d4be003ee\transformed\datastore-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.datastore:datastore:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\ab5561b04278f78da902be7d4be003ee\transformed\datastore-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\81601e49cceac1f9ea892a008a992f45\transformed\annotation-experimental-1.3.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\81601e49cceac1f9ea892a008a992f45\transformed\annotation-experimental-1.3.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\e1ba7c28543e8dd5c20cd1d2ada33183\transformed\runtime-saveable-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\e1ba7c28543e8dd5c20cd1d2ada33183\transformed\runtime-saveable-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\ef9adfaf9424e1738ab2f5380a92393e\transformed\runtime-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\ef9adfaf9424e1738ab2f5380a92393e\transformed\runtime-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\ensom\.gradle\caches\transforms-3\8e76d376e401f8cfa6da59d4d3e5fac5\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\ensom\.gradle\caches\transforms-3\8e76d376e401f8cfa6da59d4d3e5fac5\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\1502fe1f50fb3f40b5a4d1df6e284cbb\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\1502fe1f50fb3f40b5a4d1df6e284cbb\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\ensom\.gradle\caches\transforms-3\57eae22694c3e8109496460ade124772\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\ensom\.gradle\caches\transforms-3\57eae22694c3e8109496460ade124772\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\ensom\.gradle\caches\transforms-3\ef7da55ea4651f244b7dbfa73e43ef4a\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\ensom\.gradle\caches\transforms-3\ef7da55ea4651f244b7dbfa73e43ef4a\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\32c669b1582eed1d1476dbc5c25f49c1\transformed\tracing-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\ensom\.gradle\caches\transforms-3\32c669b1582eed1d1476dbc5c25f49c1\transformed\tracing-1.0.0\AndroidManifest.xml:20:5-22:41
+	android:targetSdkVersion
+		INJECTED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\AndroidManifest.xml
+activity#androidx.compose.ui.tooling.PreviewActivity
+ADDED from [androidx.compose.ui:ui-tooling-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\fc345f4f369843a6aaee789fe7b66f5b\transformed\ui-tooling-release\AndroidManifest.xml:23:9-25:39
+	android:exported
+		ADDED from [androidx.compose.ui:ui-tooling-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\fc345f4f369843a6aaee789fe7b66f5b\transformed\ui-tooling-release\AndroidManifest.xml:25:13-36
+	android:name
+		ADDED from [androidx.compose.ui:ui-tooling-android:1.5.0] C:\Users\ensom\.gradle\caches\transforms-3\fc345f4f369843a6aaee789fe7b66f5b\transformed\ui-tooling-release\AndroidManifest.xml:24:13-71
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.4.0] C:\Users\ensom\.gradle\caches\transforms-3\b8bdc15e0065c228ddc36491487c830a\transformed\emoji2-1.4.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\6d7e49f4807cff6f074aa199cad8230a\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\6d7e49f4807cff6f074aa199cad8230a\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\ensom\.gradle\caches\transforms-3\ef7da55ea4651f244b7dbfa73e43ef4a\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\ensom\.gradle\caches\transforms-3\ef7da55ea4651f244b7dbfa73e43ef4a\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.4.0] C:\Users\ensom\.gradle\caches\transforms-3\b8bdc15e0065c228ddc36491487c830a\transformed\emoji2-1.4.0\AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.4.0] C:\Users\ensom\.gradle\caches\transforms-3\b8bdc15e0065c228ddc36491487c830a\transformed\emoji2-1.4.0\AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.4.0] C:\Users\ensom\.gradle\caches\transforms-3\b8bdc15e0065c228ddc36491487c830a\transformed\emoji2-1.4.0\AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.4.0] C:\Users\ensom\.gradle\caches\transforms-3\b8bdc15e0065c228ddc36491487c830a\transformed\emoji2-1.4.0\AndroidManifest.xml:25:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.4.0] C:\Users\ensom\.gradle\caches\transforms-3\b8bdc15e0065c228ddc36491487c830a\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.4.0] C:\Users\ensom\.gradle\caches\transforms-3\b8bdc15e0065c228ddc36491487c830a\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.4.0] C:\Users\ensom\.gradle\caches\transforms-3\b8bdc15e0065c228ddc36491487c830a\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\6d7e49f4807cff6f074aa199cad8230a\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\6d7e49f4807cff6f074aa199cad8230a\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\ensom\.gradle\caches\transforms-3\6d7e49f4807cff6f074aa199cad8230a\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:30:17-78
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\AndroidManifest.xml:23:9-81
+permission#com.financecore.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\AndroidManifest.xml:26:22-94
+uses-permission#com.financecore.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.10.1] C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\AndroidManifest.xml:26:22-94
+service#androidx.room.MultiInstanceInvalidationService
+ADDED from [androidx.room:room-runtime:2.6.1] C:\Users\ensom\.gradle\caches\transforms-3\daa18f25f1989db50d53ec5c58df0084\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+	android:exported
+		ADDED from [androidx.room:room-runtime:2.6.1] C:\Users\ensom\.gradle\caches\transforms-3\daa18f25f1989db50d53ec5c58df0084\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+	tools:ignore
+		ADDED from [androidx.room:room-runtime:2.6.1] C:\Users\ensom\.gradle\caches\transforms-3\daa18f25f1989db50d53ec5c58df0084\transformed\room-runtime-2.6.1\AndroidManifest.xml:28:13-60
+	android:directBootAware
+		ADDED from [androidx.room:room-runtime:2.6.1] C:\Users\ensom\.gradle\caches\transforms-3\daa18f25f1989db50d53ec5c58df0084\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+	android:name
+		ADDED from [androidx.room:room-runtime:2.6.1] C:\Users\ensom\.gradle\caches\transforms-3\daa18f25f1989db50d53ec5c58df0084\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92

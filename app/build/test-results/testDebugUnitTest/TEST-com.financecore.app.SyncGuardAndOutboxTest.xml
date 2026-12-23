@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.financecore.app.SyncGuardAndOutboxTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T01:14:40" hostname="INS-NITRO5" time="0.214">
+  <properties/>
+  <testcase name="applyingRemote_blocks_outbox_writes_and_resets_after_exception" classname="com.financecore.app.SyncGuardAndOutboxTest" time="0.205"/>
+  <testcase name="outbox_coalesces_offline_create_edit_and_cancels_offline_delete" classname="com.financecore.app.SyncGuardAndOutboxTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

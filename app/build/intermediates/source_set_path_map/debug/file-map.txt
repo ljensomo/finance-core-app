@@ -1,0 +1,59 @@
+com.financecore.app-lifecycle-viewmodel-compose-2.6.2-0 C:\Users\ensom\.gradle\caches\transforms-3\003378cf2adb6d432d66cc860eed0554\transformed\lifecycle-viewmodel-compose-2.6.2\res
+com.financecore.app-material-ripple-release-1 C:\Users\ensom\.gradle\caches\transforms-3\01e00ad63956bd4d6cd8f1311a1fb0e9\transformed\material-ripple-release\res
+com.financecore.app-activity-ktx-1.7.2-2 C:\Users\ensom\.gradle\caches\transforms-3\073d885b7242f4b07ba53231c4541487\transformed\activity-ktx-1.7.2\res
+com.financecore.app-customview-poolingcontainer-1.0.0-3 C:\Users\ensom\.gradle\caches\transforms-3\091687aa6263d957d1386f373f1cf00e\transformed\customview-poolingcontainer-1.0.0\res
+com.financecore.app-navigation-compose-2.6.0-4 C:\Users\ensom\.gradle\caches\transforms-3\10b16551d3ce4f44d63527005fcf4ea7\transformed\navigation-compose-2.6.0\res
+com.financecore.app-lifecycle-runtime-compose-2.6.2-5 C:\Users\ensom\.gradle\caches\transforms-3\13b89758cd3455b71404e27bce03459f\transformed\lifecycle-runtime-compose-2.6.2\res
+com.financecore.app-sqlite-framework-2.4.0-6 C:\Users\ensom\.gradle\caches\transforms-3\14c5023742d7e2e09a414c54df7d1aa6\transformed\sqlite-framework-2.4.0\res
+com.financecore.app-material3-1.1.1-7 C:\Users\ensom\.gradle\caches\transforms-3\16ff21ec5d8917a23146668d1ff764e7\transformed\material3-1.1.1\res
+com.financecore.app-activity-1.7.2-8 C:\Users\ensom\.gradle\caches\transforms-3\179fbdcd3a8e7f896a23ccd600104517\transformed\activity-1.7.2\res
+com.financecore.app-savedstate-ktx-1.2.1-9 C:\Users\ensom\.gradle\caches\transforms-3\199e0c4b6b51239e7510942fe5026355\transformed\savedstate-ktx-1.2.1\res
+com.financecore.app-foundation-release-10 C:\Users\ensom\.gradle\caches\transforms-3\257207336b17883eb681a40ce5c923e4\transformed\foundation-release\res
+com.financecore.app-navigation-runtime-2.6.0-11 C:\Users\ensom\.gradle\caches\transforms-3\2d3af34a8d0fcc1f5cc7b5a3aa06b45f\transformed\navigation-runtime-2.6.0\res
+com.financecore.app-datastore-preferences-1.0.0-12 C:\Users\ensom\.gradle\caches\transforms-3\30541c0b22d10b1b333a34c3eb82e018\transformed\datastore-preferences-1.0.0\res
+com.financecore.app-ui-release-13 C:\Users\ensom\.gradle\caches\transforms-3\34423c3f7c016cb708ef60f3fe2fa7d2\transformed\ui-release\res
+com.financecore.app-lifecycle-runtime-ktx-2.6.2-14 C:\Users\ensom\.gradle\caches\transforms-3\3a71b867fc9576a3585d0c265a613744\transformed\lifecycle-runtime-ktx-2.6.2\res
+com.financecore.app-material-icons-extended-release-15 C:\Users\ensom\.gradle\caches\transforms-3\3fb4a3f6634697f52b71f312467467a3\transformed\material-icons-extended-release\res
+com.financecore.app-ui-tooling-data-release-16 C:\Users\ensom\.gradle\caches\transforms-3\45b499a82554127c381da9163010af7e\transformed\ui-tooling-data-release\res
+com.financecore.app-room-ktx-2.6.1-17 C:\Users\ensom\.gradle\caches\transforms-3\4ac104a4986a01cf43dd60e14c800a76\transformed\room-ktx-2.6.1\res
+com.financecore.app-lifecycle-livedata-core-2.6.2-18 C:\Users\ensom\.gradle\caches\transforms-3\4df207adc9af064dfb8b48566dee58eb\transformed\lifecycle-livedata-core-2.6.2\res
+com.financecore.app-lifecycle-viewmodel-ktx-2.6.2-19 C:\Users\ensom\.gradle\caches\transforms-3\4eaf44f7d436822429d24323c833776d\transformed\lifecycle-viewmodel-ktx-2.6.2\res
+com.financecore.app-ui-util-release-20 C:\Users\ensom\.gradle\caches\transforms-3\5f4d0b96872c8e5420cbfc633bea4bdf\transformed\ui-util-release\res
+com.financecore.app-ui-graphics-release-21 C:\Users\ensom\.gradle\caches\transforms-3\636512a0ade12a726dd718c6dad5bc96\transformed\ui-graphics-release\res
+com.financecore.app-ui-tooling-preview-release-22 C:\Users\ensom\.gradle\caches\transforms-3\6c5835c04d5d665a2233559704c01778\transformed\ui-tooling-preview-release\res
+com.financecore.app-lifecycle-viewmodel-savedstate-2.6.2-23 C:\Users\ensom\.gradle\caches\transforms-3\6c5db78eb893f990c616c07b3cc0c834\transformed\lifecycle-viewmodel-savedstate-2.6.2\res
+com.financecore.app-lifecycle-process-2.6.2-24 C:\Users\ensom\.gradle\caches\transforms-3\6d7e49f4807cff6f074aa199cad8230a\transformed\lifecycle-process-2.6.2\res
+com.financecore.app-annotation-experimental-1.3.0-25 C:\Users\ensom\.gradle\caches\transforms-3\81601e49cceac1f9ea892a008a992f45\transformed\annotation-experimental-1.3.0\res
+com.financecore.app-savedstate-1.2.1-26 C:\Users\ensom\.gradle\caches\transforms-3\850a62f70324840a7a78cabaef50d5c3\transformed\savedstate-1.2.1\res
+com.financecore.app-navigation-common-ktx-2.6.0-27 C:\Users\ensom\.gradle\caches\transforms-3\8bfa72fc0e7bda5d8cfa287db916b1ae\transformed\navigation-common-ktx-2.6.0\res
+com.financecore.app-core-runtime-2.2.0-28 C:\Users\ensom\.gradle\caches\transforms-3\8e76d376e401f8cfa6da59d4d3e5fac5\transformed\core-runtime-2.2.0\res
+com.financecore.app-ui-text-release-29 C:\Users\ensom\.gradle\caches\transforms-3\9d6a963be2bfc79c6e35d3253fff3d74\transformed\ui-text-release\res
+com.financecore.app-sqlite-2.4.0-30 C:\Users\ensom\.gradle\caches\transforms-3\a08189853076f045d0036d8eb127b913\transformed\sqlite-2.4.0\res
+com.financecore.app-profileinstaller-1.3.0-31 C:\Users\ensom\.gradle\caches\transforms-3\a50ad2f1dadd026b455faa34cf08ca39\transformed\profileinstaller-1.3.0\res
+com.financecore.app-activity-compose-1.7.2-32 C:\Users\ensom\.gradle\caches\transforms-3\a59228761cbb2aec8742e7e04adf6796\transformed\activity-compose-1.7.2\res
+com.financecore.app-datastore-1.0.0-33 C:\Users\ensom\.gradle\caches\transforms-3\ab5561b04278f78da902be7d4be003ee\transformed\datastore-1.0.0\res
+com.financecore.app-ui-unit-release-34 C:\Users\ensom\.gradle\caches\transforms-3\ad7cacbc77010d218d538f6b4044046a\transformed\ui-unit-release\res
+com.financecore.app-material-release-35 C:\Users\ensom\.gradle\caches\transforms-3\b26283aaeb1f3e822d04fbf864318090\transformed\material-release\res
+com.financecore.app-ui-geometry-release-36 C:\Users\ensom\.gradle\caches\transforms-3\b33c0a9fe76c0eff0c6ee22f79511ba6\transformed\ui-geometry-release\res
+com.financecore.app-core-1.10.1-37 C:\Users\ensom\.gradle\caches\transforms-3\b43a328fbaa3d32ae050a82a95e8387f\transformed\core-1.10.1\res
+com.financecore.app-emoji2-1.4.0-38 C:\Users\ensom\.gradle\caches\transforms-3\b8bdc15e0065c228ddc36491487c830a\transformed\emoji2-1.4.0\res
+com.financecore.app-material-icons-core-release-39 C:\Users\ensom\.gradle\caches\transforms-3\bbdaa58b526c17f2b12784274e77d168\transformed\material-icons-core-release\res
+com.financecore.app-navigation-runtime-ktx-2.6.0-40 C:\Users\ensom\.gradle\caches\transforms-3\c54497ff35eeccece508831b6f6dde71\transformed\navigation-runtime-ktx-2.6.0\res
+com.financecore.app-navigation-common-2.6.0-41 C:\Users\ensom\.gradle\caches\transforms-3\c5993d43992534471aefd4a6d094ee15\transformed\navigation-common-2.6.0\res
+com.financecore.app-foundation-layout-release-42 C:\Users\ensom\.gradle\caches\transforms-3\cb1b822f6dfc1653b02e8c960c26ed66\transformed\foundation-layout-release\res
+com.financecore.app-room-runtime-2.6.1-43 C:\Users\ensom\.gradle\caches\transforms-3\daa18f25f1989db50d53ec5c58df0084\transformed\room-runtime-2.6.1\res
+com.financecore.app-animation-core-release-44 C:\Users\ensom\.gradle\caches\transforms-3\dc910bded833715938c5dea9c605917a\transformed\animation-core-release\res
+com.financecore.app-lifecycle-viewmodel-2.6.2-45 C:\Users\ensom\.gradle\caches\transforms-3\dfb281ca2b9d1883080a0ce2f48e0bde\transformed\lifecycle-viewmodel-2.6.2\res
+com.financecore.app-core-ktx-1.10.1-46 C:\Users\ensom\.gradle\caches\transforms-3\e141e4f02f9dde52ddd4555a3a426bed\transformed\core-ktx-1.10.1\res
+com.financecore.app-runtime-saveable-release-47 C:\Users\ensom\.gradle\caches\transforms-3\e1ba7c28543e8dd5c20cd1d2ada33183\transformed\runtime-saveable-release\res
+com.financecore.app-lifecycle-runtime-2.6.2-48 C:\Users\ensom\.gradle\caches\transforms-3\e763a0dc1d1549c6df34d7f9da8541cf\transformed\lifecycle-runtime-2.6.2\res
+com.financecore.app-startup-runtime-1.1.1-49 C:\Users\ensom\.gradle\caches\transforms-3\ef7da55ea4651f244b7dbfa73e43ef4a\transformed\startup-runtime-1.1.1\res
+com.financecore.app-runtime-release-50 C:\Users\ensom\.gradle\caches\transforms-3\ef9adfaf9424e1738ab2f5380a92393e\transformed\runtime-release\res
+com.financecore.app-animation-release-51 C:\Users\ensom\.gradle\caches\transforms-3\f5d2f4056e47a37a7274be3fab68c8cb\transformed\animation-release\res
+com.financecore.app-ui-tooling-release-52 C:\Users\ensom\.gradle\caches\transforms-3\fc345f4f369843a6aaee789fe7b66f5b\transformed\ui-tooling-release\res
+com.financecore.app-resValues-53 D:\Programming Projects\my-finance-app\finance-core-app\app\build\generated\res\resValues\debug
+com.financecore.app-packageDebugResources-54 D:\Programming Projects\my-finance-app\finance-core-app\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.financecore.app-packageDebugResources-55 D:\Programming Projects\my-finance-app\finance-core-app\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.financecore.app-merged_res-56 D:\Programming Projects\my-finance-app\finance-core-app\app\build\intermediates\merged_res\debug
+com.financecore.app-debug-57 D:\Programming Projects\my-finance-app\finance-core-app\app\src\debug\res
+com.financecore.app-main-58 D:\Programming Projects\my-finance-app\finance-core-app\app\src\main\res
